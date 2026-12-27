@@ -1,0 +1,35 @@
+{
+  "siteName": "ラフニ",
+  "siteNameEn": "LaughNeed",
+  "tagline": "浸れるひとときを、求める人たちへ",
+  "siteDescription": "音楽サークル「ラフニ（LaughNeed）」の公式サイト。浸れるひとときを、求める人たちへ。作品情報やイベント参加情報、お知らせをお届けします。",
+  "siteUrl": "",
+  "ogImage": "",
+  "logo": {
+    "text": "ラフニ",
+    "subText": "LaughNeed",
+    "image": "",
+    "alt": "ラフニ"
+  },
+  "keyvisual": {
+    "image": "",
+    "alt": "ラフニ キービジュアル",
+    "subtitle": "Music Circle",
+    "lead": "音楽を通じて生まれるつながりと、作品に浸る心地よい時間をお届けします。"
+  },
+  "xUrl": "https://x.com/LaughNeed2024",
+  "xLabel": "公式X (@LaughNeed2024)",
+  "contact": {
+    "email": "",
+    "intro": "ラフニへのお問い合わせ・制作のご相談・イベントに関するご連絡は、現在公式Xより受け付けております。",
+    "note": "返信までにお時間をいただく場合がございます。あらかじめご了承ください。",
+    "otherContacts": []
+  },
+  "socialLinks": [
+    {
+      "label": "X",
+      "url": "https://x.com/LaughNeed2024"
+    }
+  ],
+  "copyrightOwner": "ラフニ"
+}
