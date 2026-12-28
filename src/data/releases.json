@@ -1,21 +1,64 @@
 [
   {
-    "slug": "example-ep",
+    "slug": "4thep",
     "title": "Palette",
+    "number": "4",
     "releaseDate": "2026-10-25",
     "event": "M3秋2026",
     "jacket": "/images/releases/Palette_artwork.png",
     "description": "「色彩」をテーマに9つの楽曲を収録",
     "tracks": [
-      { "number": 1, "title": "トラック名", "youtube": "" }
+      {
+        "number": 1,
+        "title": "トラック名"
+      }
     ],
     "credits": [
-      { "role": "Compose", "name": "担当者名" }
+      {
+        "role": "Compose",
+        "name": "担当者名"
+      }
     ],
-    "youtube": "",
-    "booth": "",
-    "artworkDownloadUrl": "",
     "artworkDownloadLabel": "アートワークをダウンロード",
     "sortOrder": 1
+  },
+  {
+    "slug": "3rdep",
+    "title": "Promises",
+    "number": "3",
+    "releaseDate": "2026-04-26",
+    "event": "M3春2026",
+    "jacket": "/images/releases/Promises_artwork.jpg",
+    "description": "「約束」をテーマに9つの楽曲を収録",
+    "youtube": "https://youtu.be/tmuZw9kC6sk?si=Z-_3GG8Y3AdE1zgz",
+    "booth": "https://laughneed2024.booth.pm/items/9396409",
+    "artworkDownloadUrl": "https://x.com/LaughNeed2024/status/2117245791756824916?P7=13ZZTf7Im6pHZMk0Ixk&s=20",
+    "artworkDownloadLabel": "ダウンロード（Xのポストへ）"
+  },
+  {
+    "slug": "2ndep",
+    "title": "trip,trip,trip",
+    "number": "2",
+    "releaseDate": "2025-10-26",
+    "event": "M3秋2025",
+    "jacket": "/images/releases/TripTripTrip_artwork.png",
+    "description": "「旅」をテーマに7つの楽曲を収録",
+    "youtube": "https://www.youtube.com/watch?v=FRe7YYWG7Bc",
+    "booth": "https://laughneed2024.booth.pm/items/9396299",
+    "artworkDownloadUrl": "https://x.com/LaughNeed2024/status/2117245791756824916?P7=13ZZTf7Im6pHZMk0Ixk&s=20",
+    "artworkDownloadLabel": "ダウンロード（Xのポストへ）"
+  },
+  {
+    "slug": "1step",
+    "title": "rain,rain,rain",
+    "number": "1",
+    "releaseDate": "2025-04-27",
+    "event": "M3春2025",
+    "jacket": "/images/releases/rain,rain,rain_artwork.png",
+    "description": "「雨」をテーマに7つの楽曲を収録",
+    "youtube": "https://www.youtube.com/watch?v=AfQKyIHYBYk",
+    "booth": "https://laughneed2024.booth.pm/items/9396090",
+    "artworkDownloadUrl": "https://x.com/LaughNeed2024/status/2117245791756824916?P7=13ZZTf7Im6pHZMk0Ixk&s=20",
+    "artworkDownloadLabel": "ダウンロード（Xのポストへ）"
   }
 ]
