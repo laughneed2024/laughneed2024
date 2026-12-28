@@ -1,1 +1,21 @@
-[]
+[
+  {
+    "name": "白メロン",
+    "image": "/images/members/Shiromelom.jpg",
+    "role": "Composer",
+    "catchphrase": "糖度高めのメロディメーカー",
+    "bio": "欠かせないメンバー",
+    "videoUrl": "https://youtu.be/QnMGW_XZNUs?si=buOtunxNQBKL6L2k",
+    "videoLabel": "TEST",
+    "links": [
+      {
+        "label": "X",
+        "url": "https://x.com/Whitemelon_Gt"
+      },
+      {
+        "label": "YOUTUBE",
+        "url": "https://www.youtube.com/channel/UCQexUG-pHZ4x6Eot5_d7-HA"
+      }
+    ]
+  }
+]
