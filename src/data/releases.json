@@ -52,6 +52,7 @@
       }
     ],
     "youtube": "https://www.youtube.com/watch?v=tmuZw9kC6sk",
+    "artworkDownloadUrl": "https://x.com/LaughNeed2024/status/2117245791756824916?P7=13ZZTf7Im6pHZMk0Ixk&s=20",
     "artworkDownloadLabel": "アートワークをダウンロード",
     "sortOrder": 1
   },
@@ -63,6 +64,44 @@
     "event": "M3春2026",
     "jacket": "/images/releases/Promises_artwork.jpg",
     "description": "「約束」をテーマに9つの楽曲を収録",
+    "tracks": [
+      {
+        "number": 1,
+        "title": "交信 / Nosaka Naoto & 結乃 & シカクイスクエア "
+      },
+      {
+        "number": 2,
+        "title": "D.C. / 薙（Feat.MUII）"
+      },
+      {
+        "number": 3,
+        "title": "山本MidNightBlue / 00A5AC（Feat.MUII）"
+      },
+      {
+        "number": 4,
+        "title": "エトセトランゼ / おとなすてぃー"
+      },
+      {
+        "number": 5,
+        "title": "ごめんね、リヴァイアサン / 地獄のべくちゃん"
+      },
+      {
+        "number": 6,
+        "title": "ストレルカ / Nosaka Naoto"
+      },
+      {
+        "number": 7,
+        "title": "タイムカプセル / 結乃（Feat.シカクイスクエア）"
+      },
+      {
+        "number": 8,
+        "title": "忘れごと / おとなすてぃー（Feat.李SY）"
+      },
+      {
+        "number": 9,
+        "title": "夜の果て / TRI"
+      }
+    ],
     "youtube": "https://youtu.be/tmuZw9kC6sk?si=Z-_3GG8Y3AdE1zgz",
     "booth": "https://laughneed2024.booth.pm/items/9396409",
     "artworkDownloadUrl": "https://x.com/LaughNeed2024/status/2117245791756824916?P7=13ZZTf7Im6pHZMk0Ixk&s=20",
@@ -76,6 +115,36 @@
     "event": "M3秋2025",
     "jacket": "/images/releases/TripTripTrip_artwork.png",
     "description": "「旅」をテーマに7つの楽曲を収録",
+    "tracks": [
+      {
+        "number": 1,
+        "title": "Brand New Day / TRI"
+      },
+      {
+        "number": 2,
+        "title": "Hakumei Trip / 縞子(Feat.シカクイスクエア)"
+      },
+      {
+        "number": 3,
+        "title": "Signal / おとなすてぃー"
+      },
+      {
+        "number": 4,
+        "title": "Picture / 00A5AC（Feat.李SY）"
+      },
+      {
+        "number": 5,
+        "title": "NANAKUSA  / 六路木アルク（Feat.李SY）"
+      },
+      {
+        "number": 6,
+        "title": "Epilogue / neotame"
+      },
+      {
+        "number": 7,
+        "title": "Stream of master plan / 田中龍太"
+      }
+    ],
     "youtube": "https://www.youtube.com/watch?v=FRe7YYWG7Bc",
     "booth": "https://laughneed2024.booth.pm/items/9396299",
     "artworkDownloadUrl": "https://x.com/LaughNeed2024/status/2117245791756824916?P7=13ZZTf7Im6pHZMk0Ixk&s=20",
@@ -89,6 +158,36 @@
     "event": "M3春2025",
     "jacket": "/images/releases/rain,rain,rain_artwork.png",
     "description": "「雨」をテーマに7つの楽曲を収録",
+    "tracks": [
+      {
+        "number": 1,
+        "title": " 雨雲晴るる、花は散る（Feat.シカクイスクエア）"
+      },
+      {
+        "number": 2,
+        "title": "She Said / Edi."
+      },
+      {
+        "number": 3,
+        "title": "春雨junky night / 牛根 & 李SY"
+      },
+      {
+        "number": 4,
+        "title": "君に雨乞い / 白メロン"
+      },
+      {
+        "number": 5,
+        "title": "オセロ / おとなすてぃー"
+      },
+      {
+        "number": 6,
+        "title": "ピアス / SHOW-TA"
+      },
+      {
+        "number": 7,
+        "title": "after rain / 薙（Feat.李SY）"
+      }
+    ],
     "youtube": "https://www.youtube.com/watch?v=AfQKyIHYBYk",
     "booth": "https://laughneed2024.booth.pm/items/9396090",
     "artworkDownloadUrl": "https://x.com/LaughNeed2024/status/2117245791756824916?P7=13ZZTf7Im6pHZMk0Ixk&s=20",
