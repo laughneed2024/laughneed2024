@@ -52,6 +52,7 @@
     "name": "田中龍太",
     "image": "/images/members/tanaka.jpg",
     "role": "Singer Song Writer",
+    "bio": "等身大の感謝を歌うソングライター",
     "videoUrl": "https://www.youtube.com/watch?v=GEwYCcrJTeI&list=PL1skCZSdPhKYj-Hz_6Qf_6uYwbauUU0VY&index=19",
     "links": [
       {
@@ -68,6 +69,8 @@
     "name": "薙",
     "image": "/images/members/nagi.jpg",
     "role": "Singer",
+    "bio": "薄明りに映えるガラス玉のような歌声",
+    "videoUrl": "https://youtu.be/zdOHJOOQWRc?si=aqToVlhdtK5aaNQz",
     "links": [
       {
         "label": "X",
@@ -83,6 +86,8 @@
     "name": "00A5AC",
     "image": "/images/members/00A5AC_20250913.jpg",
     "role": "Singer",
+    "bio": "品よくLazy",
+    "videoUrl": "https://youtu.be/JedrHOOE5Pk?si=eFE1pteYVVWapCwh",
     "links": [
       {
         "label": "X",
@@ -91,6 +96,262 @@
       {
         "label": "YOUTUBE",
         "url": "https://www.youtube.com/@00A5AC"
+      }
+    ]
+  },
+  {
+    "name": "おとなすてぃー",
+    "image": "/images/members/otonasuthi.jpg",
+    "role": "Singer Song Writer",
+    "bio": "お布団より優しいシンガーソングライター",
+    "videoUrl": "https://youtu.be/mIZc1eEyvmA?si=Qasj3iZ1Y8Sy4O1g",
+    "links": [
+      {
+        "label": "X",
+        "url": "https://x.com/otonastay"
+      },
+      {
+        "label": "YOUTUBE",
+        "url": "https://youtube.com/@otonastay?si=B52e4GOnlo3Bpjv_"
+      }
+    ]
+  },
+  {
+    "name": "牛根",
+    "image": "/images/members/ushine_2.jpg",
+    "role": "Multi Creator",
+    "bio": "作品クレジット全て「牛根」。根性系マルチクリエイター",
+    "videoUrl": "https://youtu.be/UHmN5s56vbE?si=-im274KtzIlVBHFq",
+    "links": [
+      {
+        "label": "X",
+        "url": "https://x.com/ushineart"
+      },
+      {
+        "label": "YOUTUBE",
+        "url": "https://youtube.com/@ushineart"
+      }
+    ]
+  },
+  {
+    "name": "縞子",
+    "image": "/images/members/shimako.jpeg",
+    "role": "Singer",
+    "bio": "余白を感じる機微豊かな歌声",
+    "videoUrl": "https://youtu.be/e0V4hk2SI78?si=sFRsPkl3LMfORjPd",
+    "links": [
+      {
+        "label": "X",
+        "url": "https://x.com/shimakokoco"
+      },
+      {
+        "label": "YOUTUBE",
+        "url": "https://youtube.com/@shimakoko"
+      }
+    ]
+  },
+  {
+    "name": "Edi.",
+    "image": "/images/members/edi.jpg",
+    "role": "Composer / Singer",
+    "bio": "アーバンポップ",
+    "videoUrl": "https://youtu.be/WVfJPUtaZuo?si=JX9BxoAa8fY6cA8Y",
+    "links": [
+      {
+        "label": "X",
+        "url": "https://x.com/edidot_official"
+      },
+      {
+        "label": "YOUTUBE",
+        "url": "https://www.youtube.com/channel/UCOzZyOQQHL-eiL7ZUuFtkAw"
+      }
+    ]
+  },
+  {
+    "name": "六路木アルク",
+    "image": "/images/members/rokurogi.jpg",
+    "bio": "エモーショナル爽やかお兄さん",
+    "links": [
+      {
+        "label": "X",
+        "url": "https://x.com/rokurogi_atro"
+      },
+      {
+        "label": "YOUTUBE",
+        "url": "https://www.youtube.com/channel/UCGGc1Y5IPpZN97jClC0BfBg"
+      }
+    ]
+  },
+  {
+    "name": "いなせ",
+    "image": "/images/members/inase.jpg",
+    "role": "Multi Creator",
+    "bio": "\"いなせ\"なハイカラワンダーランド",
+    "videoUrl": "https://youtu.be/7b_bafZ9kw4?si=MZYLPUMHh2yUtpwt",
+    "links": [
+      {
+        "label": "X",
+        "url": "https://x.com/fabulous_inase"
+      },
+      {
+        "label": "YOUTUBE",
+        "url": "https://www.youtube.com/channel/UCkWbaaUt0LiemI7HpI4G2sA"
+      }
+    ]
+  },
+  {
+    "name": "EAST",
+    "image": "/images/members/east.jpg",
+    "bio": "緩急自在のメロディメイカー",
+    "videoUrl": "https://youtu.be/yTWN2ulBAD0?si=Qjm7YCmBv7aNkNC4",
+    "links": [
+      {
+        "label": "X",
+        "url": "https://x.com/easteastpop"
+      },
+      {
+        "label": "YOUTUBE",
+        "url": "https://youtube.com/@east_music?si=B7m5ugRTq0iFHHZN"
+      }
+    ]
+  },
+  {
+    "name": "SHOW-TA",
+    "image": "/images/members/SHOW-TA.jpg",
+    "role": "Singer Song Writer",
+    "bio": "巧みな自身のギターを主軸にした楽曲を製作するシンガーソングライター",
+    "videoUrl": "https://youtu.be/Jt4oAiED7pQ?si=sTTGEGWe-Bpw_R6z",
+    "links": [
+      {
+        "label": "X",
+        "url": "https://x.com/showta69"
+      },
+      {
+        "label": "YOUTUBE",
+        "url": "https://www.youtube.com/@showta6969"
+      }
+    ]
+  },
+  {
+    "name": "結乃",
+    "image": "/images/members/yuino.jpg",
+    "role": "Singer ",
+    "bio": "セツナカワイイ系シンガー",
+    "videoUrl": "https://youtu.be/9P6kZqjQ1Bo?si=pfjpf9XgyKNBGEYS",
+    "links": [
+      {
+        "label": "X",
+        "url": "https://x.com/yintsdayo"
+      },
+      {
+        "label": "YOUTUBE",
+        "url": "https://www.youtube.com/@yintsdayo"
+      }
+    ]
+  },
+  {
+    "name": "中野シネマ",
+    "image": "/images/members/nakanoCinema.png",
+    "role": "Track Maker",
+    "bio": "\"ネオ\"トラックメイカー",
+    "videoUrl": "https://youtu.be/JcjL5sixsu4?si=YJpKmzPAHTDN9Ka0",
+    "links": [
+      {
+        "label": "X",
+        "url": "https://x.com/nt37846_mani"
+      },
+      {
+        "label": "YOUTUBE",
+        "url": "https://youtu.be/m0JvDpLG_N8?si=M77CUeAcgjxA1IsF"
+      }
+    ]
+  },
+  {
+    "name": "Nosaka Naoto",
+    "image": "/images/members/nosakaNaoto.jpg",
+    "role": "Singer Song Writer",
+    "bio": "日常非日常を綴る ストーリーテラー",
+    "videoUrl": "https://youtu.be/pJtHz85xWJo?si=fLjdGvmezcwo1_sj",
+    "links": [
+      {
+        "label": "X",
+        "url": "https://x.com/NosakaNaoto"
+      }
+    ]
+  },
+  {
+    "name": "MUII",
+    "image": "/images/members/MUII.jpg",
+    "role": "Composer",
+    "bio": "儚い無二のチル",
+    "videoUrl": "https://youtu.be/uLviTYqiToU?si=ZkRO4L_b3pEGW-pg",
+    "links": [
+      {
+        "label": "X",
+        "url": "https://x.com/MUII_rev"
+      }
+    ]
+  },
+  {
+    "name": "べくちゃん（from 地獄のべくちゃん）",
+    "image": "/images/members/veqChan.jpg",
+    "role": "歌唱 / 念仏",
+    "bio": "地獄産サブカルポップス",
+    "videoUrl": "https://youtu.be/FTCW4aLR0WQ?si=gz3WobcpBysa1OZ4",
+    "links": [
+      {
+        "label": "X",
+        "url": "https://x.com/vec_jigoku"
+      },
+      {
+        "label": "YOUTUBE",
+        "url": "https://www.youtube.com/channel/UCesQckakkXJFycQ6nu87kOQ"
+      },
+      {
+        "label": "BOOTH",
+        "url": "https://jgk-vec.booth.pm/"
+      }
+    ]
+  },
+  {
+    "name": "地獄イヌ",
+    "image": "/images/members/jigokuInu.jpg",
+    "role": "楽曲 / 歌詞 / 念仏",
+    "bio": "「地獄のべくちゃん」の頭脳兼下僕",
+    "videoUrl": "https://www.youtube.com/watch?v=FTCW4aLR0WQ&list=PL1skCZSdPhKYj-Hz_6Qf_6uYwbauUU0VY&index=21",
+    "links": [
+      {
+        "label": "X",
+        "url": "https://x.com/024ppp"
+      }
+    ]
+  },
+  {
+    "name": "大篠",
+    "image": "/images/members/oshino.jpeg",
+    "role": "Singer",
+    "links": [
+      {
+        "label": "X",
+        "url": "https://x.com/o4nodesu"
+      },
+      {
+        "label": "YOUTUBE",
+        "url": "https://youtube.com/channel/UCRz_t2YOa8Tzy9_6CUfGyEQ?si=7x39vdMMBHj8U872"
+      }
+    ]
+  },
+  {
+    "name": "TSUBAKI",
+    "role": "Singer",
+    "links": [
+      {
+        "label": "X",
+        "url": "https://x.com/TSUBAK1_UTA"
+      },
+      {
+        "label": "YOUTUBE",
+        "url": "https://www.youtube.com/@tsubak1_uta"
       }
     ]
   }
