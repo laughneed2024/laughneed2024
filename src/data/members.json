@@ -1,12 +1,42 @@
 [
   {
+    "name": "シカクイスクエア",
+    "image": "/images/members/sq.jpg",
+    "role": "Composer",
+    "catchphrase": "シングルコイルを活かす現代風バンドサウンド",
+    "bio": "シングルコイルを活かす現代風バンドサウンド",
+    "videoUrl": "https://youtu.be/AfV1kpU7ppM?si=_PUaBFNWZKTiGS_R",
+    "links": [
+      {
+        "label": "X",
+        "url": "https://x.com/ShikakuiSquare"
+      },
+      {
+        "label": "YOUTUBE",
+        "url": "https://www.youtube.com/channel/UC771sQIlB2cXeHvaCnOBFfw"
+      }
+    ]
+  },
+  {
+    "name": "李SY",
+    "image": "/images/members/risai.jpg",
+    "role": "Composer",
+    "links": [
+      {
+        "label": "X",
+        "url": "https://x.com/say_syuu"
+      },
+      {
+        "label": "YOUTUBE",
+        "url": "https://www.youtube.com/@risai_m"
+      }
+    ]
+  },
+  {
     "name": "白メロン",
     "image": "/images/members/Shiromelom.jpg",
     "role": "Composer",
-    "catchphrase": "糖度高めのメロディメーカー",
-    "bio": "欠かせないメンバー",
-    "videoUrl": "https://youtu.be/QnMGW_XZNUs?si=buOtunxNQBKL6L2k",
-    "videoLabel": "TEST",
+    "videoUrl": "https://youtu.be/QnMGW_XZNUs?si=hIIfPmFcybUrrKdX",
     "links": [
       {
         "label": "X",
@@ -14,7 +44,53 @@
       },
       {
         "label": "YOUTUBE",
-        "url": "https://www.youtube.com/channel/UCQexUG-pHZ4x6Eot5_d7-HA"
+        "url": "http://www.youtube.com/@Whitemelon_Gt"
+      }
+    ]
+  },
+  {
+    "name": "田中龍太",
+    "image": "/images/members/tanaka.jpg",
+    "role": "Singer Song Writer",
+    "videoUrl": "https://www.youtube.com/watch?v=GEwYCcrJTeI&list=PL1skCZSdPhKYj-Hz_6Qf_6uYwbauUU0VY&index=19",
+    "links": [
+      {
+        "label": "X",
+        "url": "https://x.com/ryt_official_"
+      },
+      {
+        "label": "YOUTUBE",
+        "url": "https://www.youtube.com/channel/UCgkRl_re_td3NkTgPgrY3Kg"
+      }
+    ]
+  },
+  {
+    "name": "薙",
+    "image": "/images/members/nagi.jpg",
+    "role": "Singer",
+    "links": [
+      {
+        "label": "X",
+        "url": "https://x.com/gqizy9"
+      },
+      {
+        "label": "YOUTUBE",
+        "url": "https://youtube.com/@nagidesu00 "
+      }
+    ]
+  },
+  {
+    "name": "00A5AC",
+    "image": "/images/members/00A5AC_20250913.jpg",
+    "role": "Singer",
+    "links": [
+      {
+        "label": "X",
+        "url": "https://x.com/00A5AC"
+      },
+      {
+        "label": "YOUTUBE",
+        "url": "https://www.youtube.com/@00A5AC"
       }
     ]
   }
