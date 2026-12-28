@@ -10,15 +10,48 @@
     "tracks": [
       {
         "number": 1,
-        "title": "トラック名"
+        "title": "こんな素敵な/おとなすてぃー"
+      },
+      {
+        "number": 2,
+        "title": "滲/TRI"
+      },
+      {
+        "number": 3,
+        "title": "長い遠回り/薙(feat.Nosaka Naoto)"
+      },
+      {
+        "number": 4,
+        "title": "流星標本/neotame"
+      },
+      {
+        "number": 5,
+        "title": "ネバー・グリン・ソーダ/地獄のべくちゃん(feat.おとなすてぃー)"
+      },
+      {
+        "number": 6,
+        "title": "やわらかな輪郭に/Nosaka Naoto"
+      },
+      {
+        "number": 7,
+        "title": "BUBBLES/縞子(feat.中野シネマ)"
+      },
+      {
+        "number": 8,
+        "title": "老人と海と君/00A5AC(feat.李SY)"
+      },
+      {
+        "number": 9,
+        "title": "残光/結乃(feat.白メロン)"
       }
     ],
     "credits": [
       {
-        "role": "Compose",
-        "name": "担当者名"
+        "role": "作詞作曲歌",
+        "name": "おとなすてぃー"
       }
     ],
+    "youtube": "https://www.youtube.com/watch?v=tmuZw9kC6sk",
     "artworkDownloadLabel": "アートワークをダウンロード",
     "sortOrder": 1
   },
