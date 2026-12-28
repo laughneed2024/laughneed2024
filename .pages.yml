@@ -1,0 +1,144 @@
+media:
+  input: public
+  output: /
+
+content:
+  - name: members
+    label: MEMBER管理
+    type: file
+    path: src/data/members.json
+    format: json
+    list: true
+    fields:
+      - name: name
+        label: メンバー名
+        type: string
+        required: true
+
+      - name: image
+        label: アイコン画像
+        type: image
+        options:
+          path: images/members
+
+      - name: role
+        label: 役割
+        type: string
+
+      - name: catchphrase
+        label: キャッチコピー
+        type: string
+
+      - name: bio
+        label: 紹介文
+        type: text
+
+      - name: videoUrl
+        label: 紹介動画URL
+        type: string
+
+      - name: videoLabel
+        label: 動画リンク表記
+        type: string
+
+      - name: links
+        label: SNSリンク
+        type: object
+        list: true
+        fields:
+          - name: label
+            label: リンク名
+            type: string
+          - name: url
+            label: URL
+            type: string
+
+      - name: sortOrder
+        label: 表示順
+        type: number
+
+  - name: releases
+    label: Discography管理
+    type: file
+    path: src/data/releases.json
+    format: json
+    list: true
+    fields:
+      - name: slug
+        label: 識別子
+        type: string
+        required: true
+
+      - name: title
+        label: 作品名
+        type: string
+        required: true
+
+      - name: number
+        label: 作品ナンバリング
+        type: string
+
+      - name: releaseDate
+        label: 発売日
+        type: date
+
+      - name: event
+        label: 頒布イベント
+        type: string
+
+      - name: jacket
+        label: ジャケット画像
+        type: image
+        options:
+          path: images/releases
+
+      - name: description
+        label: 作品説明
+        type: text
+
+      - name: tracks
+        label: 収録曲
+        type: object
+        list: true
+        fields:
+          - name: number
+            label: 曲番号
+            type: number
+          - name: title
+            label: 曲名
+            type: string
+          - name: youtube
+            label: YouTube URL
+            type: string
+
+      - name: credits
+        label: クレジット
+        type: object
+        list: true
+        fields:
+          - name: role
+            label: 担当
+            type: string
+          - name: name
+            label: 名前
+            type: string
+
+      - name: youtube
+        label: 作品YouTube URL
+        type: string
+
+      - name: booth
+        label: BOOTH購入URL
+        type: string
+
+      - name: artworkDownloadUrl
+        label: アートワークDL URL
+        type: string
+
+      - name: artworkDownloadLabel
+        label: ダウンロードボタン表記
+        type: string
+
+      - name: sortOrder
+        label: 表示順
+        type: number
