@@ -1,15 +1,15 @@
 import { ExternalLink } from '../components/ExternalLink';
-import { ExternalLinkIcon } from '../components/Icons';
+import { NoteIcon } from '../components/Icons';
 import { MediaImage } from '../components/MediaImage';
 import { Reveal } from '../components/Reveal';
 import { formatDate, getBlogData } from '../utils/content';
 import { usePageSeo } from '../utils/seo';
 
-export function Blog() {
+export function Note() {
   usePageSeo({
-    title: 'BLOG',
-    description: 'ラフニのブログ・活動レポートのご案内です。noteにて記事を発信しています。',
-    path: '/blog',
+    title: 'ラフニノオト',
+    description: 'ラフニのブログ・活動レポート「ラフニノオト」のご案内です。noteにて記事を発信しています。',
+    path: '/note',
   });
 
   const blog = getBlogData();
@@ -18,8 +18,8 @@ export function Blog() {
     <>
       <div className="page-header">
         <div className="container">
-          <p className="page-header__en">Blog</p>
-          <h1 className="page-header__title">ブログ・活動レポート</h1>
+          <p className="page-header__en">LaughNeed Note</p>
+          <h1 className="page-header__title">ラフニノオト</h1>
           <p className="page-header__desc">
             ラフニのブログや制作レポートは、noteにて公開しています。
           </p>
@@ -36,8 +36,8 @@ export function Blog() {
                 )}
                 {blog.noteUrl && (
                   <ExternalLink href={blog.noteUrl} className="btn-accent">
+                    <NoteIcon size={14} />
                     <span>{blog.noteLabel ?? 'note'} を開く</span>
-                    <ExternalLinkIcon size={12} />
                   </ExternalLink>
                 )}
               </div>

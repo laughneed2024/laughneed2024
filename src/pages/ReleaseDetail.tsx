@@ -1,6 +1,11 @@
 import { Link, useParams } from 'react-router-dom';
 import { ExternalLink } from '../components/ExternalLink';
-import { ArrowLeftIcon, ExternalLinkIcon } from '../components/Icons';
+import {
+  ArrowLeftIcon,
+  BoothIcon,
+  DownloadIcon,
+  YouTubeIcon,
+} from '../components/Icons';
 import { MediaImage } from '../components/MediaImage';
 import { Reveal } from '../components/Reveal';
 import { formatDate, getReleaseBySlug } from '../utils/content';
@@ -35,7 +40,9 @@ export function ReleaseDetail() {
     );
   }
 
-  const hasActions = Boolean(release.youtube || release.booth);
+  const hasActions = Boolean(
+    release.youtube || release.booth || release.artworkDownloadUrl,
+  );
 
   return (
     <section className="page-section">
@@ -59,6 +66,9 @@ export function ReleaseDetail() {
             </div>
 
             <div className="release-detail__info">
+              {release.number && (
+                <p className="release-detail__number">{release.number}</p>
+              )}
               <h1 className="release-detail__title">{release.title}</h1>
 
               <div className="release-detail__specs">
@@ -74,14 +84,25 @@ export function ReleaseDetail() {
                 <div className="release-detail__actions">
                   {release.youtube && (
                     <ExternalLink href={release.youtube} className="btn-accent">
+                      <YouTubeIcon size={15} />
                       <span>YouTubeで試聴</span>
-                      <ExternalLinkIcon size={12} />
                     </ExternalLink>
                   )}
                   {release.booth && (
                     <ExternalLink href={release.booth} className="btn-outline">
+                      <BoothIcon size={14} />
                       <span>BOOTHで購入</span>
-                      <ExternalLinkIcon size={12} />
+                    </ExternalLink>
+                  )}
+                  {release.artworkDownloadUrl && (
+                    <ExternalLink
+                      href={release.artworkDownloadUrl}
+                      className="btn-outline"
+                    >
+                      <DownloadIcon size={14} />
+                      <span>
+                        {release.artworkDownloadLabel ?? 'アートワークをダウンロード'}
+                      </span>
                     </ExternalLink>
                   )}
                 </div>
@@ -103,8 +124,8 @@ export function ReleaseDetail() {
                     </div>
                     {track.youtube && (
                       <ExternalLink href={track.youtube} className="text-link">
+                        <YouTubeIcon size={13} />
                         <span>試聴</span>
-                        <ExternalLinkIcon size={11} />
                       </ExternalLink>
                     )}
                   </li>

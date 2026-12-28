@@ -9,13 +9,11 @@ export interface NavItem {
 
 export const NAV_ITEMS: NavItem[] = [
   { to: '/', label: 'TOP', end: true },
-  { to: '/info', label: 'INFO' },
   { to: '/discography', label: 'DISCOGRAPHY' },
-  { to: '/event', label: 'EVENT' },
+  { to: '/activity', label: 'ACTIVITY' },
   { to: '/member', label: 'MEMBER' },
-  { to: '/blog', label: 'BLOG' },
-  { to: '/goods', label: 'GOODS' },
-  { to: '/contact', label: 'CONTACT' },
+  { to: '/note', label: 'ラフニノオト' },
+  { to: '/contact', label: 'CONTACT / SNS' },
 ];
 
 interface NavigationProps {

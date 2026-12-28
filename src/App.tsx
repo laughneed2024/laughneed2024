@@ -1,14 +1,13 @@
-import { BrowserRouter, Route, Routes } from 'react-router-dom';
+import { BrowserRouter, Navigate, Route, Routes } from 'react-router-dom';
 import { Layout } from './components/Layout';
 import { ScrollToTop } from './components/ScrollToTop';
-import { Blog } from './pages/Blog';
+import { Activity } from './pages/Activity';
+import { ActivityDetail } from './pages/ActivityDetail';
 import { Contact } from './pages/Contact';
 import { Discography } from './pages/Discography';
-import { Event } from './pages/Event';
-import { Goods } from './pages/Goods';
 import { Home } from './pages/Home';
-import { Info } from './pages/Info';
 import { Member } from './pages/Member';
+import { Note } from './pages/Note';
 import { NotFound } from './pages/NotFound';
 import { ReleaseDetail } from './pages/ReleaseDetail';
 
@@ -19,14 +18,17 @@ export function App() {
       <Layout>
         <Routes>
           <Route path="/" element={<Home />} />
-          <Route path="/info" element={<Info />} />
           <Route path="/discography" element={<Discography />} />
           <Route path="/discography/:slug" element={<ReleaseDetail />} />
-          <Route path="/event" element={<Event />} />
+          <Route path="/activity" element={<Activity />} />
+          <Route path="/activity/:id" element={<ActivityDetail />} />
           <Route path="/member" element={<Member />} />
-          <Route path="/blog" element={<Blog />} />
-          <Route path="/goods" element={<Goods />} />
+          <Route path="/note" element={<Note />} />
           <Route path="/contact" element={<Contact />} />
+          {/* 旧URLからのリダイレクト互換 */}
+          <Route path="/info" element={<Navigate to="/activity" replace />} />
+          <Route path="/event" element={<Navigate to="/activity" replace />} />
+          <Route path="/blog" element={<Navigate to="/note" replace />} />
           <Route path="*" element={<NotFound />} />
         </Routes>
       </Layout>

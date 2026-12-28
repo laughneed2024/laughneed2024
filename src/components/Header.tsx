@@ -2,7 +2,7 @@ import { useEffect, useState } from 'react';
 import { Link, useLocation } from 'react-router-dom';
 import { getSiteConfig } from '../utils/content';
 import { ExternalLink } from './ExternalLink';
-import { ExternalLinkIcon } from './Icons';
+import { BoothIcon, SocialIcon } from './Icons';
 import { Navigation } from './Navigation';
 
 export function Header() {
@@ -81,7 +81,19 @@ export function Header() {
             )}
           </Link>
 
-          <Navigation variant="desktop" />
+          <div className="site-header__right">
+            <Navigation variant="desktop" />
+            {config.boothUrl && (
+              <ExternalLink
+                href={config.boothUrl}
+                className="site-header__booth"
+                ariaLabel={`${config.boothLabel ?? 'BOOTH'} を新しいタブで開く`}
+              >
+                <BoothIcon size={14} />
+                <span>{config.boothLabel ?? 'BOOTH'}</span>
+              </ExternalLink>
+            )}
+          </div>
 
           <button
             type="button"
@@ -113,20 +125,27 @@ export function Header() {
 
         <div className="mobile-menu__footer">
           <p className="mobile-menu__tagline">{config.tagline}</p>
-          {config.socialLinks && config.socialLinks.length > 0 && (
-            <div className="mobile-menu__social" aria-label="SNSリンク">
-              {config.socialLinks.map((social) => (
-                <ExternalLink
-                  key={`${social.label}-${social.url}`}
-                  href={social.url}
-                  className="mobile-menu__social-link"
-                >
-                  <span>{social.label}</span>
-                  <ExternalLinkIcon size={12} />
-                </ExternalLink>
-              ))}
-            </div>
-          )}
+          <div className="mobile-menu__social" aria-label="SNS・ショップリンク">
+            {config.boothUrl && (
+              <ExternalLink
+                href={config.boothUrl}
+                className="mobile-menu__social-link"
+              >
+                <BoothIcon size={15} />
+                <span>{config.boothLabel ?? 'BOOTH'}</span>
+              </ExternalLink>
+            )}
+            {config.socialLinks?.map((social) => (
+              <ExternalLink
+                key={`${social.label}-${social.url}`}
+                href={social.url}
+                className="mobile-menu__social-link"
+              >
+                <SocialIcon label={social.label} url={social.url} size={15} />
+                <span>{social.label}</span>
+              </ExternalLink>
+            ))}
+          </div>
         </div>
       </div>
     </>

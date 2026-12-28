@@ -1,7 +1,7 @@
 import { Link } from 'react-router-dom';
 import { getSiteConfig } from '../utils/content';
 import { ExternalLink } from './ExternalLink';
-import { ExternalLinkIcon } from './Icons';
+import { BoothIcon, SocialIcon } from './Icons';
 import { NAV_ITEMS } from './Navigation';
 
 export function Footer() {
@@ -27,23 +27,45 @@ export function Footer() {
                 {item.label}
               </Link>
             ))}
+            {config.boothUrl && (
+              <ExternalLink
+                href={config.boothUrl}
+                className="site-footer__nav-link site-footer__nav-link--external"
+              >
+                <BoothIcon size={13} />
+                <span>{config.boothLabel ?? 'BOOTH'}</span>
+              </ExternalLink>
+            )}
           </nav>
         </div>
 
         <div className="site-footer__bottom">
-          {socialLinks.length > 0 ? (
+          {socialLinks.length > 0 || config.boothUrl ? (
             <ul className="site-footer__social" aria-label="SNSリンク">
               {socialLinks.map((social) => (
                 <li key={`${social.label}-${social.url}`}>
                   <ExternalLink
                     href={social.url}
                     className="site-footer__social-link"
+                    ariaLabel={`${social.label} を新しいタブで開く`}
                   >
+                    <SocialIcon label={social.label} url={social.url} size={15} />
                     <span>{social.label}</span>
-                    <ExternalLinkIcon size={11} />
                   </ExternalLink>
                 </li>
               ))}
+              {config.boothUrl && (
+                <li>
+                  <ExternalLink
+                    href={config.boothUrl}
+                    className="site-footer__social-link"
+                    ariaLabel={`${config.boothLabel ?? 'BOOTH'} を新しいタブで開く`}
+                  >
+                    <BoothIcon size={15} />
+                    <span>{config.boothLabel ?? 'BOOTH'}</span>
+                  </ExternalLink>
+                </li>
+              )}
             </ul>
           ) : (
             <div />

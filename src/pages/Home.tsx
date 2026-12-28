@@ -1,26 +1,25 @@
 import { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { ExternalLink } from '../components/ExternalLink';
-import { ArrowRightIcon, ExternalLinkIcon } from '../components/Icons';
+import {
+  ArrowRightIcon,
+  BoothIcon,
+  DownloadIcon,
+  XIcon,
+  YouTubeIcon,
+} from '../components/Icons';
 import { MediaImage } from '../components/MediaImage';
 import { Reveal } from '../components/Reveal';
 import { SectionTitle } from '../components/SectionTitle';
-import {
-  formatDate,
-  getEvents,
-  getInfoList,
-  getLatestRelease,
-  getSiteConfig,
-} from '../utils/content';
+import { useActivityData } from '../hooks/useActivityData';
+import { formatDate, getLatestRelease, getSiteConfig } from '../utils/content';
 import { usePageSeo } from '../utils/seo';
 
 export function Home() {
   const config = getSiteConfig();
   const latestRelease = getLatestRelease();
-  const latestInfos = getInfoList().slice(0, 3);
-  const { upcoming: upcomingEvents, past: pastEvents } = getEvents();
-  const featuredEvents = (upcomingEvents.length > 0 ? upcomingEvents : pastEvents).slice(0, 2);
-  const isShowingPastEvents = upcomingEvents.length === 0 && pastEvents.length > 0;
+  const { items: activityItems, loading: activityLoading } = useActivityData();
+  const latestActivities = activityItems.slice(0, 4);
 
   const [logoError, setLogoError] = useState(false);
   const [kvError, setKvError] = useState(false);
@@ -40,7 +39,7 @@ export function Home() {
 
   return (
     <>
-      {/* 2. メインビジュアル */}
+      {/* 1. メインビジュアル */}
       <section className="hero" aria-label="メインビジュアル">
         <div className="hero__visual-bg" aria-hidden="true">
           {showKvImage && (
@@ -90,15 +89,15 @@ export function Home() {
             </Link>
             {config.xUrl && (
               <ExternalLink href={config.xUrl} className="btn-outline">
+                <XIcon size={13} />
                 <span>公式Xを見る</span>
-                <ExternalLinkIcon size={12} />
               </ExternalLink>
             )}
           </div>
         </div>
       </section>
 
-      {/* 3. 活動理念 */}
+      {/* 2. 活動理念 */}
       <section className="philosophy-section" aria-label="活動理念">
         <div className="container">
           <Reveal>
@@ -115,7 +114,7 @@ export function Home() {
         </div>
       </section>
 
-      {/* 4. 最新作品（Discographyから発売日基準で1作品のみ自動取得） */}
+      {/* 3. 最新作品（Discographyから発売日基準で1作品のみ自動取得） */}
       <section className="home-section" aria-label="最新作品">
         <div className="container">
           <Reveal>
@@ -144,7 +143,12 @@ export function Home() {
                 </Link>
 
                 <div className="latest-release__body">
-                  <p className="latest-release__label">New Release</p>
+                  <div className="latest-release__label-row">
+                    <p className="latest-release__label">New Release</p>
+                    {latestRelease.number && (
+                      <span className="release-card__number">{latestRelease.number}</span>
+                    )}
+                  </div>
                   <h3 className="latest-release__title">{latestRelease.title}</h3>
                   <div className="latest-release__meta">
                     <span>{formatDate(latestRelease.releaseDate)} Release</span>
@@ -166,8 +170,8 @@ export function Home() {
                         href={latestRelease.youtube}
                         className="btn-outline"
                       >
+                        <YouTubeIcon size={14} />
                         <span>YouTubeで試聴</span>
-                        <ExternalLinkIcon size={12} />
                       </ExternalLink>
                     )}
                     {latestRelease.booth && (
@@ -175,8 +179,17 @@ export function Home() {
                         href={latestRelease.booth}
                         className="btn-outline"
                       >
-                        <span>BOOTHで見る</span>
-                        <ExternalLinkIcon size={12} />
+                        <BoothIcon size={14} />
+                        <span>BOOTHで購入</span>
+                      </ExternalLink>
+                    )}
+                    {latestRelease.artworkDownloadUrl && (
+                      <ExternalLink
+                        href={latestRelease.artworkDownloadUrl}
+                        className="btn-outline"
+                      >
+                        <DownloadIcon size={13} />
+                        <span>{latestRelease.artworkDownloadLabel ?? 'アートワーク DL'}</span>
                       </ExternalLink>
                     )}
                   </div>
@@ -194,44 +207,50 @@ export function Home() {
         </div>
       </section>
 
-      {/* 5. INFO・最新のお知らせ */}
-      <section className="home-section home-section--tinted" aria-label="最新のお知らせ">
+      {/* 4. ACTIVITY（INFO・EVENT統合） */}
+      <section className="home-section home-section--tinted" aria-label="最新の活動情報">
         <div className="container">
           <Reveal>
             <div className="home-section__header">
-              <SectionTitle en="Info" title="お知らせ" />
-              <Link to="/info" className="text-link">
+              <SectionTitle en="Activity" title="活動情報・お知らせ" />
+              <Link to="/activity" className="text-link">
                 <span>VIEW ALL</span>
                 <ArrowRightIcon size={12} />
               </Link>
             </div>
 
-            {latestInfos.length > 0 ? (
-              <ul className="info-list">
-                {latestInfos.map((item) => (
-                  <li key={item.id ?? `${item.date}-${item.title}`} className="info-item">
-                    <div className="info-item__meta">
-                      <span className="info-item__date">{formatDate(item.date)}</span>
-                      {item.category && (
+            {activityLoading ? (
+              <div className="empty-state" aria-busy="true">
+                <p className="empty-state__title">読み込み中です...</p>
+                <p className="empty-state__text">最新の活動情報を取得しています。</p>
+              </div>
+            ) : latestActivities.length > 0 ? (
+              <ul className="activity-list">
+                {latestActivities.map((item) => (
+                  <li key={`${item.kind}-${item.id}`} className="activity-list__item">
+                    <Link
+                      to={`/activity/${encodeURIComponent(item.id)}`}
+                      className="activity-row"
+                    >
+                      <div className="activity-row__meta">
+                        <time className="activity-row__date" dateTime={item.date}>
+                          {formatDate(item.date)}
+                        </time>
                         <span className="category-pill">{item.category}</span>
-                      )}
-                    </div>
-                    <h3 className="info-item__title">{item.title}</h3>
-                    {item.link && (
-                      <ExternalLink
-                        href={item.link}
-                        className="text-link info-item__link"
-                      >
-                        <span>{item.linkLabel ?? '詳しく見る'}</span>
-                        <ExternalLinkIcon size={11} />
-                      </ExternalLink>
-                    )}
+                      </div>
+                      <div className="activity-row__body">
+                        <h3 className="activity-row__title">{item.title}</h3>
+                      </div>
+                      <span className="activity-row__arrow" aria-hidden="true">
+                        <ArrowRightIcon size={14} />
+                      </span>
+                    </Link>
                   </li>
                 ))}
               </ul>
             ) : (
               <div className="empty-state">
-                <p className="empty-state__title">現在お知らせはありません</p>
+                <p className="empty-state__title">現在活動情報はありません</p>
                 <p className="empty-state__text">
                   新作リリースやイベント参加情報など、最新のお知らせを随時掲載いたします。
                 </p>
@@ -241,70 +260,8 @@ export function Home() {
         </div>
       </section>
 
-      {/* 6. イベント参加情報 */}
-      <section className="home-section" aria-label="イベント参加情報">
-        <div className="container">
-          <Reveal>
-            <div className="home-section__header">
-              <SectionTitle
-                en="Event"
-                title={isShowingPastEvents ? '過去の参加イベント' : 'イベント参加情報'}
-              />
-              <Link to="/event" className="text-link">
-                <span>VIEW ALL</span>
-                <ArrowRightIcon size={12} />
-              </Link>
-            </div>
-
-            {featuredEvents.length > 0 ? (
-              <div className="event-list">
-                {featuredEvents.map((event) => (
-                  <article key={event.id ?? `${event.date}-${event.name}`} className="event-card">
-                    <div className="event-card__body">
-                      <div className="event-card__meta-row">
-                        <span className="event-card__date">{formatDate(event.date)}</span>
-                        <span className="category-pill">
-                          {event.status === 'upcoming' ? '開催予定' : '終了'}
-                        </span>
-                      </div>
-                      <h3 className="event-card__title">{event.name}</h3>
-                      {(event.venue || event.space) && (
-                        <div className="event-card__details">
-                          {event.venue && (
-                            <div className="event-card__detail-item">
-                              <span className="event-card__detail-label">会場</span>
-                              <span>{event.venue}</span>
-                            </div>
-                          )}
-                          {event.space && (
-                            <div className="event-card__detail-item">
-                              <span className="event-card__detail-label">スペース</span>
-                              <span>{event.space}</span>
-                            </div>
-                          )}
-                        </div>
-                      )}
-                      {event.content && (
-                        <p className="event-card__content">{event.content}</p>
-                      )}
-                    </div>
-                  </article>
-                ))}
-              </div>
-            ) : (
-              <div className="empty-state">
-                <p className="empty-state__title">イベント参加情報は準備中です</p>
-                <p className="empty-state__text">
-                  今後の出展予定や過去の参加記録は、決まり次第こちらに掲載いたします。
-                </p>
-              </div>
-            )}
-          </Reveal>
-        </div>
-      </section>
-
-      {/* 7. メンバー紹介への導線 / 8. BLOGへの導線 */}
-      <section className="home-section home-section--tinted" aria-label="メンバーとブログへの導線">
+      {/* 5. MEMBER / ラフニノオト 導線 */}
+      <section className="home-section" aria-label="メンバーとラフニノオトへの導線">
         <div className="container">
           <Reveal>
             <div className="gateway-grid">
@@ -322,16 +279,16 @@ export function Home() {
                 </span>
               </Link>
 
-              <Link to="/blog" className="gateway-card">
+              <Link to="/note" className="gateway-card">
                 <div>
-                  <p className="gateway-card__en">Blog</p>
-                  <h2 className="gateway-card__title">ブログ・活動レポート</h2>
+                  <p className="gateway-card__en">LaughNeed Note</p>
+                  <h2 className="gateway-card__title">ラフニノオト</h2>
                   <p className="gateway-card__desc">
                     noteにて発信する制作の記録や活動レポートをご覧いただけます。
                   </p>
                 </div>
                 <span className="gateway-card__cta">
-                  <span>VIEW BLOG</span>
+                  <span>READ NOTE</span>
                   <ArrowRightIcon size={13} />
                 </span>
               </Link>
@@ -340,7 +297,7 @@ export function Home() {
         </div>
       </section>
 
-      {/* 9. 公式Xへの導線 */}
+      {/* 6. 公式Xへの導線 */}
       {config.xUrl && (
         <section className="connect-band" aria-label="公式Xへの導線">
           <div className="container">
@@ -352,8 +309,8 @@ export function Home() {
                   日々の活動や最新のリリース情報、イベント告知などを発信しています。
                 </p>
                 <ExternalLink href={config.xUrl} className="btn-accent">
+                  <XIcon size={13} />
                   <span>{config.xLabel ?? '公式Xを見る'}</span>
-                  <ExternalLinkIcon size={12} />
                 </ExternalLink>
               </div>
             </Reveal>

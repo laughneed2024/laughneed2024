@@ -2,7 +2,7 @@
   "siteName": "ラフニ",
   "siteNameEn": "LaughNeed",
   "tagline": "浸れるひとときを、求める人たちへ",
-  "siteDescription": "音楽サークル「ラフニ（LaughNeed）」の公式サイト。浸れるひとときを、求める人たちへ。作品情報やイベント参加情報、お知らせをお届けします。",
+  "siteDescription": "音楽サークル「ラフニ（LaughNeed）」の公式サイト。浸れるひとときを、求める人たちへ。作品情報や活動情報、お知らせをお届けします。",
   "siteUrl": "",
   "ogImage": "",
   "logo": {
@@ -19,6 +19,12 @@
   },
   "xUrl": "https://x.com/LaughNeed2024",
   "xLabel": "公式X (@LaughNeed2024)",
+  "boothUrl": "",
+  "boothLabel": "BOOTH",
+  "activityApi": {
+    "endpoint": "",
+    "cacheTtlMinutes": 5
+  },
   "contact": {
     "email": "",
     "intro": "ラフニへのお問い合わせ・制作のご相談・イベントに関するご連絡は、現在公式Xより受け付けております。",

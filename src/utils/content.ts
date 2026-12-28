@@ -4,15 +4,13 @@ import rawInfo from '../data/info.json';
 import rawEvents from '../data/events.json';
 import rawMembers from '../data/members.json';
 import rawBlog from '../data/blog.json';
-import rawGoods from '../data/goods.json';
 import type {
+  ActivityItem,
   BlogData,
   BlogPostItem,
   EventItem,
   EventStatus,
   ExternalLinkItem,
-  GoodsData,
-  GoodsItem,
   InfoItem,
   MemberItem,
   ReleaseItem,
@@ -20,6 +18,7 @@ import type {
 } from './types';
 
 const DATE_PATTERN = /^\d{4}-\d{2}-\d{2}$/;
+const PUBLIC_STATUS = '公開';
 
 function warnData(file: string, message: string): void {
   if (import.meta.env.DEV) {
@@ -44,6 +43,15 @@ export function isValidDateString(value: unknown): value is string {
     date.getUTCMonth() === m - 1 &&
     date.getUTCDate() === d
   );
+}
+
+export function normalizeDateString(value: unknown): string | undefined {
+  if (typeof value !== 'string') return undefined;
+  const normalized = value.trim().replace(/\//g, '-').replace(/\./g, '-');
+  const match = normalized.match(/^(\d{4})-(\d{1,2})-(\d{1,2})/);
+  if (!match) return undefined;
+  const candidate = `${match[1]}-${match[2].padStart(2, '0')}-${match[3].padStart(2, '0')}`;
+  return isValidDateString(candidate) ? candidate : undefined;
 }
 
 export function sanitizeExternalUrl(value: unknown): string | undefined {
@@ -88,6 +96,12 @@ function getSortOrderValue(value: unknown): number {
   return typeof value === 'number' && Number.isFinite(value)
     ? value
     : Number.POSITIVE_INFINITY;
+}
+
+function normalizeSortOrder(value: unknown): number | undefined {
+  if (value === null || value === undefined || value === '') return undefined;
+  const num = Number(value);
+  return Number.isFinite(num) ? num : undefined;
 }
 
 function compareDateDesc(a?: string, b?: string): number {
@@ -151,6 +165,9 @@ export function getSiteConfig(): SiteConfig {
     'contact.otherContacts',
   );
 
+  const rawTtl = Number(config.activityApi?.cacheTtlMinutes);
+  const cacheTtlMinutes = Number.isFinite(rawTtl) && rawTtl > 0 ? rawTtl : 5;
+
   return {
     siteName: cleanString(config.siteName) ?? 'ラフニ',
     siteNameEn: cleanString(config.siteNameEn) ?? 'LaughNeed',
@@ -174,6 +191,12 @@ export function getSiteConfig(): SiteConfig {
     },
     xUrl: sanitizeExternalUrl(config.xUrl),
     xLabel: cleanString(config.xLabel) ?? '公式X',
+    boothUrl: sanitizeExternalUrl(config.boothUrl),
+    boothLabel: cleanString(config.boothLabel) ?? 'BOOTH',
+    activityApi: {
+      endpoint: sanitizeExternalUrl(config.activityApi?.endpoint),
+      cacheTtlMinutes,
+    },
     contact: {
       email: cleanString(config.contact?.email),
       intro: cleanString(config.contact?.intro),
@@ -183,6 +206,12 @@ export function getSiteConfig(): SiteConfig {
     socialLinks,
     copyrightOwner: cleanString(config.copyrightOwner) ?? 'ラフニ',
   };
+}
+
+export function getActivityApiEndpoint(): string | undefined {
+  const envEndpoint = sanitizeExternalUrl(import.meta.env.VITE_ACTIVITY_API_URL);
+  if (envEndpoint) return envEndpoint;
+  return getSiteConfig().activityApi?.endpoint;
 }
 
 export function getReleases(): ReleaseItem[] {
@@ -203,7 +232,7 @@ export function getReleases(): ReleaseItem[] {
     const item = entry as Partial<ReleaseItem>;
     const slug = cleanString(item.slug);
     const title = cleanString(item.title);
-    const releaseDate = cleanString(item.releaseDate);
+    const releaseDate = normalizeDateString(item.releaseDate);
 
     if (!slug) {
       warnData('releases.json', `[${idx}] の slug が未設定です。スキップします。`);
@@ -223,7 +252,7 @@ export function getReleases(): ReleaseItem[] {
       warnData('releases.json', `slug "${slug}" の title が未設定です。スキップします。`);
       return;
     }
-    if (!releaseDate || !isValidDateString(releaseDate)) {
+    if (!releaseDate) {
       warnData(
         'releases.json',
         `slug "${slug}" の releaseDate ("${item.releaseDate ?? ''}") は YYYY-MM-DD 形式で指定してください。`,
@@ -293,8 +322,15 @@ export function getReleases(): ReleaseItem[] {
       warnData('releases.json', `slug "${slug}" の booth URL が不正です。`);
     }
 
+    const rawArtworkDl = cleanString(item.artworkDownloadUrl);
+    const artworkDownloadUrl = sanitizeAssetPath(rawArtworkDl);
+    if (rawArtworkDl && !artworkDownloadUrl) {
+      warnData('releases.json', `slug "${slug}" の artworkDownloadUrl が不正です。`);
+    }
+
     validItems.push({
       slug,
+      number: cleanString(item.number),
       title,
       releaseDate,
       event: cleanString(item.event),
@@ -304,10 +340,9 @@ export function getReleases(): ReleaseItem[] {
       credits: credits && credits.length > 0 ? credits : undefined,
       youtube,
       booth,
-      sortOrder:
-        typeof item.sortOrder === 'number' && Number.isFinite(item.sortOrder)
-          ? item.sortOrder
-          : undefined,
+      artworkDownloadUrl,
+      artworkDownloadLabel: cleanString(item.artworkDownloadLabel) ?? 'アートワークをダウンロード',
+      sortOrder: normalizeSortOrder(item.sortOrder),
     });
   });
 
@@ -354,14 +389,19 @@ export function getInfoList(): InfoItem[] {
     }
 
     const item = entry as Partial<InfoItem>;
+    const status = cleanString(item.status);
+    if (status && status !== PUBLIC_STATUS) {
+      return;
+    }
+
     const title = cleanString(item.title);
-    const date = cleanString(item.date);
+    const date = normalizeDateString(item.date);
 
     if (!title) {
       warnData('info.json', `[${idx}] の title が未設定です。スキップします。`);
       return;
     }
-    if (!date || !isValidDateString(date)) {
+    if (!date) {
       warnData(
         'info.json',
         `[${idx}] の date ("${item.date ?? ''}") は YYYY-MM-DD 形式で指定してください。`,
@@ -376,17 +416,15 @@ export function getInfoList(): InfoItem[] {
     }
 
     validItems.push({
-      id: cleanString(item.id) ?? `${date}-${idx}`,
+      id: cleanString(item.id) ?? `info-${date}-${idx}`,
       title,
       date,
-      category: cleanString(item.category),
+      category: cleanString(item.category) ?? 'INFO',
       body: cleanString(item.body) ?? '',
       link,
       linkLabel: cleanString(item.linkLabel),
-      sortOrder:
-        typeof item.sortOrder === 'number' && Number.isFinite(item.sortOrder)
-          ? item.sortOrder
-          : undefined,
+      status,
+      sortOrder: normalizeSortOrder(item.sortOrder),
     });
   });
 
@@ -418,14 +456,19 @@ export function getEvents(): {
     }
 
     const item = entry as Partial<EventItem>;
+    const publishStatus = cleanString(item.publishStatus);
+    if (publishStatus && publishStatus !== PUBLIC_STATUS) {
+      return;
+    }
+
     const name = cleanString(item.name);
-    const date = cleanString(item.date);
+    const date = normalizeDateString(item.date);
 
     if (!name) {
       warnData('events.json', `[${idx}] の name が未設定です。スキップします。`);
       return;
     }
-    if (!date || !isValidDateString(date)) {
+    if (!date) {
       warnData(
         'events.json',
         `[${idx}] ("${name}") の date ("${item.date ?? ''}") は YYYY-MM-DD 形式で指定してください。`,
@@ -448,7 +491,7 @@ export function getEvents(): {
           : 'past';
 
     validItems.push({
-      id: cleanString(item.id) ?? `${date}-${idx}`,
+      id: cleanString(item.id) ?? `event-${date}-${idx}`,
       name,
       date,
       venue: cleanString(item.venue),
@@ -461,10 +504,8 @@ export function getEvents(): {
       image: sanitizeAssetPath(item.image),
       imageAlt: cleanString(item.imageAlt) ?? name,
       status,
-      sortOrder:
-        typeof item.sortOrder === 'number' && Number.isFinite(item.sortOrder)
-          ? item.sortOrder
-          : undefined,
+      publishStatus,
+      sortOrder: normalizeSortOrder(item.sortOrder),
     });
   });
 
@@ -492,6 +533,149 @@ export function getEvents(): {
   };
 }
 
+export function sortActivityItems(items: ActivityItem[]): ActivityItem[] {
+  return [...items].sort((a, b) =>
+    compareBySortOrderThenDateDesc(
+      { sortOrder: a.sortOrder, date: a.date },
+      { sortOrder: b.sortOrder, date: b.date },
+    ),
+  );
+}
+
+/**
+ * ローカル JSON（info.json / events.json）を ACTIVITY 形式へ統合して返す。
+ * GAS API 未設定時や取得失敗時のフォールバックとして利用する。
+ */
+export function getLocalActivityItems(): ActivityItem[] {
+  const today = getTodayDateString();
+  const infoItems: ActivityItem[] = getInfoList().map((item, idx) => ({
+    id: item.id ?? `info-${item.date}-${idx}`,
+    kind: 'info',
+    category: (item.category ?? 'INFO').toUpperCase(),
+    date: item.date,
+    title: item.title,
+    content: item.body || undefined,
+    url: item.link,
+    urlLabel: item.linkLabel,
+    sortOrder: item.sortOrder,
+  }));
+
+  const eventItems: ActivityItem[] = getEvents().all.map((item, idx) => ({
+    id: item.id ?? `event-${item.date}-${idx}`,
+    kind: 'event',
+    category: 'EVENT',
+    date: item.date,
+    title: item.name,
+    content: item.content,
+    url: item.link,
+    urlLabel: item.linkLabel,
+    venue: item.venue,
+    space: item.space,
+    relatedReleaseSlug: item.relatedReleaseSlug,
+    relatedReleaseTitle: item.relatedReleaseTitle,
+    eventState: item.status ?? (item.date >= today ? 'upcoming' : 'past'),
+    sortOrder: item.sortOrder,
+  }));
+
+  return sortActivityItems([...infoItems, ...eventItems]);
+}
+
+interface RawGasInfoRow {
+  id?: unknown;
+  date?: unknown;
+  category?: unknown;
+  title?: unknown;
+  content?: unknown;
+  url?: unknown;
+  status?: unknown;
+  sortOrder?: unknown;
+}
+
+interface RawGasEventRow {
+  id?: unknown;
+  eventDate?: unknown;
+  title?: unknown;
+  venue?: unknown;
+  space?: unknown;
+  description?: unknown;
+  url?: unknown;
+  status?: unknown;
+  sortOrder?: unknown;
+}
+
+export interface RawGasActivityResponse {
+  ok?: boolean;
+  error?: string;
+  updatedAt?: string;
+  info?: unknown;
+  events?: unknown;
+}
+
+/**
+ * GAS API のレスポンスを安全に検証・正規化して ActivityItem[] に変換する。
+ * status が「公開」以外の行はフロント側でも二重に除外する。
+ */
+export function normalizeActivityFromApi(payload: RawGasActivityResponse): ActivityItem[] {
+  const today = getTodayDateString();
+  const result: ActivityItem[] = [];
+
+  if (Array.isArray(payload.info)) {
+    payload.info.forEach((raw, idx) => {
+      if (!raw || typeof raw !== 'object') return;
+      const row = raw as RawGasInfoRow;
+      if (cleanString(row.status) !== PUBLIC_STATUS) return;
+
+      const date = normalizeDateString(row.date);
+      const title = cleanString(row.title);
+      if (!date || !title) return;
+
+      const id = cleanString(row.id) ?? `info-${date}-${idx + 1}`;
+      const category = (cleanString(row.category) ?? 'INFO').toUpperCase();
+
+      result.push({
+        id,
+        kind: 'info',
+        category,
+        date,
+        title,
+        content: cleanString(row.content),
+        url: sanitizeExternalUrl(row.url),
+        sortOrder: normalizeSortOrder(row.sortOrder),
+      });
+    });
+  }
+
+  if (Array.isArray(payload.events)) {
+    payload.events.forEach((raw, idx) => {
+      if (!raw || typeof raw !== 'object') return;
+      const row = raw as RawGasEventRow;
+      if (cleanString(row.status) !== PUBLIC_STATUS) return;
+
+      const date = normalizeDateString(row.eventDate);
+      const title = cleanString(row.title);
+      if (!date || !title) return;
+
+      const id = cleanString(row.id) ?? `event-${date}-${idx + 1}`;
+
+      result.push({
+        id,
+        kind: 'event',
+        category: 'EVENT',
+        date,
+        title,
+        content: cleanString(row.description),
+        url: sanitizeExternalUrl(row.url),
+        venue: cleanString(row.venue),
+        space: cleanString(row.space),
+        eventState: date >= today ? 'upcoming' : 'past',
+        sortOrder: normalizeSortOrder(row.sortOrder),
+      });
+    });
+  }
+
+  return sortActivityItems(result);
+}
+
 export function getMembers(): MemberItem[] {
   if (!Array.isArray(rawMembers)) {
     warnData('members.json', '配列形式である必要があります。');
@@ -514,6 +698,11 @@ export function getMembers(): MemberItem[] {
     }
 
     const links = parseExternalLinks(item.links, 'members.json', `[${idx}].links`);
+    const rawVideo = cleanString(item.videoUrl);
+    const videoUrl = sanitizeExternalUrl(rawVideo);
+    if (rawVideo && !videoUrl) {
+      warnData('members.json', `[${idx}] ("${name}") の videoUrl が不正です。`);
+    }
 
     validItems.push({
       id: cleanString(item.id) ?? `member-${idx}`,
@@ -523,10 +712,9 @@ export function getMembers(): MemberItem[] {
       role: cleanString(item.role),
       bio: cleanString(item.bio),
       links: links.length > 0 ? links : undefined,
-      sortOrder:
-        typeof item.sortOrder === 'number' && Number.isFinite(item.sortOrder)
-          ? item.sortOrder
-          : undefined,
+      videoUrl,
+      videoLabel: cleanString(item.videoLabel) ?? '紹介動画を見る',
+      sortOrder: normalizeSortOrder(item.sortOrder),
     });
   });
 
@@ -559,7 +747,7 @@ export function getBlogData(): BlogData {
             warnData('blog.json', `posts[${idx}] ("${title}") の url が不正です。`);
           }
           const rawDate = cleanString(item.date);
-          const date = rawDate && isValidDateString(rawDate) ? rawDate : undefined;
+          const date = rawDate ? normalizeDateString(rawDate) : undefined;
           if (rawDate && !date) {
             warnData(
               'blog.json',
@@ -574,10 +762,7 @@ export function getBlogData(): BlogData {
             thumbnail: sanitizeAssetPath(item.thumbnail),
             thumbnailAlt: cleanString(item.thumbnailAlt) ?? title,
             url,
-            sortOrder:
-              typeof item.sortOrder === 'number' && Number.isFinite(item.sortOrder)
-                ? item.sortOrder
-                : undefined,
+            sortOrder: normalizeSortOrder(item.sortOrder),
           };
         })
         .filter((item): item is NonNullable<typeof item> => item !== null)
@@ -589,54 +774,5 @@ export function getBlogData(): BlogData {
     noteUrl,
     noteLabel: cleanString(data.noteLabel) ?? 'note',
     posts,
-  };
-}
-
-export function getGoodsData(): GoodsData {
-  const data = rawGoods as Partial<GoodsData>;
-  const rawShopUrl = cleanString(data.shopUrl);
-  const shopUrl = sanitizeExternalUrl(rawShopUrl);
-  if (rawShopUrl && !shopUrl) {
-    warnData('goods.json', 'shopUrl が不正です。');
-  }
-
-  const items: GoodsItem[] = Array.isArray(data.items)
-    ? data.items
-        .map((entry, idx) => {
-          if (!entry || typeof entry !== 'object') return null;
-          const item = entry as Partial<GoodsItem>;
-          const name = cleanString(item.name);
-          if (!name) {
-            warnData('goods.json', `items[${idx}] の name が未設定です。スキップします。`);
-            return null;
-          }
-          const rawUrl = cleanString(item.url);
-          const url = sanitizeExternalUrl(rawUrl);
-          if (rawUrl && !url) {
-            warnData('goods.json', `items[${idx}] ("${name}") の url が不正です。`);
-          }
-          return {
-            id: cleanString(item.id) ?? `goods-${idx}`,
-            name,
-            description: cleanString(item.description),
-            price: cleanString(item.price),
-            image: sanitizeAssetPath(item.image),
-            imageAlt: cleanString(item.imageAlt) ?? name,
-            url,
-            linkLabel: cleanString(item.linkLabel),
-            sortOrder:
-              typeof item.sortOrder === 'number' && Number.isFinite(item.sortOrder)
-                ? item.sortOrder
-                : undefined,
-          };
-        })
-        .filter((item): item is NonNullable<typeof item> => item !== null)
-        .sort((a, b) => getSortOrderValue(a.sortOrder) - getSortOrderValue(b.sortOrder))
-    : [];
-
-  return {
-    shopUrl,
-    shopLabel: cleanString(data.shopLabel) ?? 'BOOTH',
-    items,
   };
 }

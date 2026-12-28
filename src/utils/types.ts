@@ -3,6 +3,11 @@ export interface ExternalLinkItem {
   url: string;
 }
 
+export interface ActivityApiConfig {
+  endpoint?: string;
+  cacheTtlMinutes?: number;
+}
+
 export interface SiteConfig {
   siteName: string;
   siteNameEn: string;
@@ -24,6 +29,9 @@ export interface SiteConfig {
   };
   xUrl?: string;
   xLabel?: string;
+  boothUrl?: string;
+  boothLabel?: string;
+  activityApi?: ActivityApiConfig;
   contact: {
     email?: string;
     intro?: string;
@@ -47,6 +55,8 @@ export interface CreditItem {
 
 export interface ReleaseItem {
   slug: string;
+  /** 作品ナンバリング（例: "4th", "3rd", "1st EP"） */
+  number?: string;
   title: string;
   releaseDate: string;
   event?: string;
@@ -56,6 +66,9 @@ export interface ReleaseItem {
   credits?: CreditItem[];
   youtube?: string;
   booth?: string;
+  /** アートワークダウンロードURL（任意） */
+  artworkDownloadUrl?: string;
+  artworkDownloadLabel?: string;
   sortOrder?: number;
 }
 
@@ -67,6 +80,7 @@ export interface InfoItem {
   body: string;
   link?: string;
   linkLabel?: string;
+  status?: string;
   sortOrder?: number;
 }
 
@@ -86,6 +100,26 @@ export interface EventItem {
   image?: string;
   imageAlt?: string;
   status?: EventStatus;
+  publishStatus?: string;
+  sortOrder?: number;
+}
+
+/** ACTIVITY（INFO / EVENT 統合）の共通データ構造 */
+export interface ActivityItem {
+  id: string;
+  kind: 'info' | 'event';
+  /** カテゴリー（INFO / EVENT / NEWS / REPORT など） */
+  category: string;
+  date: string;
+  title: string;
+  content?: string;
+  url?: string;
+  urlLabel?: string;
+  venue?: string;
+  space?: string;
+  relatedReleaseSlug?: string;
+  relatedReleaseTitle?: string;
+  eventState?: EventStatus;
   sortOrder?: number;
 }
 
@@ -97,6 +131,9 @@ export interface MemberItem {
   role?: string;
   bio?: string;
   links?: ExternalLinkItem[];
+  /** メンバー紹介動画URL（未登録時は非表示） */
+  videoUrl?: string;
+  videoLabel?: string;
   sortOrder?: number;
 }
 
@@ -116,22 +153,4 @@ export interface BlogData {
   noteUrl?: string;
   noteLabel?: string;
   posts: BlogPostItem[];
-}
-
-export interface GoodsItem {
-  id?: string;
-  name: string;
-  description?: string;
-  price?: string;
-  image?: string;
-  imageAlt?: string;
-  url?: string;
-  linkLabel?: string;
-  sortOrder?: number;
-}
-
-export interface GoodsData {
-  shopUrl?: string;
-  shopLabel?: string;
-  items: GoodsItem[];
 }
