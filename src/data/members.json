@@ -170,6 +170,7 @@
   {
     "name": "六路木アルク",
     "image": "/images/members/rokurogi.jpg",
+    "role": "Singer / Narration",
     "bio": "エモーショナル爽やかお兄さん",
     "links": [
       {
@@ -202,6 +203,7 @@
   {
     "name": "EAST",
     "image": "/images/members/east.jpg",
+    "role": "Composer / Sound Engineer",
     "bio": "緩急自在のメロディメイカー",
     "videoUrl": "https://youtu.be/yTWN2ulBAD0?si=Qjm7YCmBv7aNkNC4",
     "links": [
@@ -233,7 +235,7 @@
     ]
   },
   {
-    "name": "結乃",
+    "name": "結乃（From neotame）",
     "image": "/images/members/yuino.jpg",
     "role": "Singer ",
     "bio": "セツナカワイイ系シンガー",
@@ -250,7 +252,7 @@
     ]
   },
   {
-    "name": "中野シネマ",
+    "name": "中野シネマ（From neotame）",
     "image": "/images/members/nakanoCinema.png",
     "role": "Track Maker",
     "bio": "\"ネオ\"トラックメイカー",
@@ -293,7 +295,7 @@
     ]
   },
   {
-    "name": "べくちゃん（from 地獄のべくちゃん）",
+    "name": "べくちゃん（From 地獄のべくちゃん）",
     "image": "/images/members/veqChan.jpg",
     "role": "歌唱 / 念仏",
     "bio": "地獄産サブカルポップス",
@@ -314,7 +316,7 @@
     ]
   },
   {
-    "name": "地獄イヌ",
+    "name": "地獄イヌ（From 地獄のべくちゃん）",
     "image": "/images/members/jigokuInu.jpg",
     "role": "楽曲 / 歌詞 / 念仏",
     "bio": "「地獄のべくちゃん」の頭脳兼下僕",
