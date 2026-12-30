@@ -107,8 +107,11 @@ content:
           - name: title
             label: 曲名
             type: string
-          - name: youtube
-            label: YouTube URL
+          - name: credit
+            label: クレジット
+            type: string
+          - name: other
+            label: その他
             type: string
 
       - name: credits
